@@ -39,7 +39,7 @@ class _CounterWidgetState extends State<CounterWidget> {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.grey[200]),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         spacing: 16,
         children: [
@@ -55,9 +55,13 @@ class _CounterWidgetState extends State<CounterWidget> {
                   });
                 },
               ),
-              Text(
-                '${widget.counter.count}',
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              SizedBox(
+                width: 36,
+                child: Text(
+                  textAlign: TextAlign.center,
+                  '${widget.counter.count}',
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
               ),
               IconButton(
                 icon: const Icon(Icons.add, color: Colors.black87, size: 24),
@@ -91,7 +95,13 @@ class _CounterWidgetState extends State<CounterWidget> {
             spacing: 8,
             children: [
               if (widget.counter.image != null)
-                Image.memory(widget.counter.image!, width: 50, height: 50, fit: BoxFit.cover),
+                Image.memory(
+                  widget.counter.image!,
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                  alignment: FractionalOffset.topCenter,
+                ),
               if (widget.counter.image != null)
                 IconButton(
                   icon: const Icon(Icons.close, color: Colors.redAccent),
